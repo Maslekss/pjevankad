@@ -20,17 +20,22 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&amp;family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header><h1>Pjevan<em>Kad?</em></h1><nav id="nav"></nav></header>
 <main>
   <div id="app"></div>
-  <section id="dj" aria-label="DJ ekran"><p>DJ ekran: gleda ga samo DJ. Okreni mobitel prema sebi ili ga položi ekranom prema dolje.</p><div id="yt"></div></section>
-  <div id="below"></div>
+  <aside id="side"><div id="np"></div>
+    <section id="dj" aria-label="DJ ekran"><p>DJ ekran: gleda ga samo DJ. Okreni mobitel prema sebi ili ga položi ekranom prema dolje.</p><div id="yt"></div></section>
+    <div id="below"></div></aside>
 </main>
 <footer>Glazba se pušta putem YouTubea.</footer>
+<dialog id="help"><form method="dialog"><h2>Kako igrati</h2>
+<h3>Single-Player</h3><p>Složi pjesme od najstarije (vrh) do najnovije (dno). Imaš 3 pokušaja. Zelene kartice su točne i zaključane, a strelice pokazuju u kojem smjeru treba pomaknuti ostale. Pjesmu poslušaj tipkom ▶ Slušaj.</p>
+<h3>Party mod</h3><p>Igrač na redu sluša pjesmu koju pušta DJ, smješta je na svoju papirnatu crtu vremena i govori izvođača i naslov. Zatim se otkriva godina i bilježe bodovi.</p>
+<button class="main wide">Razumijem</button></form></dialog>
 <div id="toast" role="status"></div>
 <script type="module" src="app.js"></script>
 </body>

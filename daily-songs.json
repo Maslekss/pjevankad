@@ -1,12 +1,29 @@
 {
   "_upute": "Za svaki dan dodaj ključ GGGG-MM-DD (europsko/zagrebačko vrijeme) sa 6 do 7 pjesama. Koristi različite godine. youtubeId ili youtubeUrl nisu obavezni. Ključevi koji počinju s _ se ignoriraju.",
+  "_start": "2026-12-09",
+  "2026-12-09": [
+    {"title": "Bohemian Rhapsody", "artist": "Queen", "year": 1975, "youtubeId": "fJ9rUzIMcZQ"},
+    {"title": "Africa", "artist": "Toto", "year": 1982, "youtubeId": "FTQbiNvZqaY"},
+    {"title": "Never Gonna Give You Up", "artist": "Rick Astley", "year": 1987, "youtubeId": "dQw4w9WgXcQ"},
+    {"title": "Lose Yourself", "artist": "Eminem", "year": 2002, "youtubeId": "_Yhyp-_hX2s"},
+    {"title": "Rolling in the Deep", "artist": "Adele", "year": 2010, "youtubeId": "rYEDA3JcQqw"},
+    {"title": "Shape of You", "artist": "Ed Sheeran", "year": 2017, "youtubeId": "JGwWNGJdvx8"}
+  ],
+  "2026-12-10": [
+    {"title": "Take On Me", "artist": "a-ha", "year": 1985, "youtubeId": "djV11Xbc914"},
+    {"title": "Sweet Child O' Mine", "artist": "Guns N' Roses", "year": 1987, "youtubeId": "1w7OgIMMRc4"},
+    {"title": "Smells Like Teen Spirit", "artist": "Nirvana", "year": 1991, "youtubeId": "hTWKbfoikeg"},
+    {"title": "...Baby One More Time", "artist": "Britney Spears", "year": 1998, "youtubeId": "C-u5WLJ9Yk4"},
+    {"title": "Uptown Funk", "artist": "Mark Ronson", "year": 2014, "youtubeId": "OPf0YbXqDm0"},
+    {"title": "Despacito", "artist": "Luis Fonsi", "year": 2017, "youtubeId": "kJQP7kiw5Fk"}
+  ],
   "default": [
-    {"title": "Mjesec na dlanu", "artist": "Martin Kosovec", "year": 2026, "youtubeId": "MhO91vTyMGM"},
-    {"title": "Usne od šećera", "artist": "Pravila igre", "year": 2023, "youtubeId": "0HUBodthPeU"},
-    {"title": "Moje", "artist": "Matija Cvek", "year": 2025, "youtubeId": "KB-6hTiQIXk"},
-    {"title": "Oko zeleno", "artist": "Ljubavnici", "year": 2018, "youtubeId": "712r4w0OBuc"},
-    {"title": "Tebi sve dugujem", "artist": "Tony Cetinski", "year": 2024, "youtubeId": "sRFbgNlUl9g"},
-    {"title": "Za tebe bisere nosim", "artist": "Ivica Sikirić Ićo", "year": 2022, "youtubeId": "mSjDG6zAt-c"},
-    {"title": "Samo nek ona sretna je", "artist": "Marko Kutlić", "year": 2019, "youtubeId": "d1cihzQAGpM"}
+    {"title": "Bohemian Rhapsody", "artist": "Queen", "year": 1975, "youtubeId": "fJ9rUzIMcZQ"},
+    {"title": "Billie Jean", "artist": "Michael Jackson", "year": 1982, "youtubeId": "Zi_XLOBDo_Y"},
+    {"title": "Take On Me", "artist": "a-ha", "year": 1985, "youtubeId": "djV11Xbc914"},
+    {"title": "Smells Like Teen Spirit", "artist": "Nirvana", "year": 1991, "youtubeId": "hTWKbfoikeg"},
+    {"title": "...Baby One More Time", "artist": "Britney Spears", "year": 1998, "youtubeId": "C-u5WLJ9Yk4"},
+    {"title": "Lose Yourself", "artist": "Eminem", "year": 2002, "youtubeId": "_Yhyp-_hX2s"},
+    {"title": "Gangnam Style", "artist": "PSY", "year": 2012, "youtubeId": "9bZkp7q19f0"}
   ]
 }

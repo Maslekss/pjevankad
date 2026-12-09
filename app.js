@@ -24,12 +24,12 @@ const scores = S => S.players.map((p, i) => `<div class="score ${S.phase === 'pl
 
 const views = {
   home: () => `<h2 class="lead">Odaberi način igre</h2><div class="modes">
-    <button class="mode" data-act="mode-daily"><strong>Single-Player</strong><span>Dnevni kronološki izazov</span><small>Složi 6–7 pjesama po godinama u 3 pokušaja.</small></button>
-    <button class="mode" data-act="mode-party"><strong>Party mod</strong><span>Ekipa + papir</span><small>Slušajte, smjestite pjesmu na papirnatu crtu vremena i otkrijte godinu.</small></button></div>`,
+    <button class="mode" data-act="mode-daily"><span class="ico">🎯</span><strong>Single-Player</strong><span>Dnevni kronološki izazov</span><small>Složi 6–7 pjesama po godinama u 3 pokušaja.</small></button>
+    <button class="mode" data-act="mode-party"><span class="ico">🎉</span><strong>Party mod</strong><span>Ekipa + papir</span><small>Slušajte, smjestite pjesmu na papirnatu crtu vremena i otkrijte godinu.</small></button></div>`,
   setup: S => `<p class="lead">Slušaj, smjesti pjesmu na svoju papirnatu crtu vremena i otkrij godinu.</p>
   <div class="cols"><section><h2>Igrači</h2><p>Upiši igrače redom u smjeru kazaljke na satu. Igrač lijevo od onoga tko je na redu je DJ i u toj rundi ne smije krasti.</p>${S.players.map((p, i) => `<div class="row"><input class="grow" data-name="${i}" value="${esc(p.name ?? p)}" placeholder="Igrač ${i + 1}" aria-label="Ime igrača ${i + 1}">${btn('remove', 'Makni', '', S.players.length <= 2, i)}</div>`).join('')}${btn('add', 'Dodaj igrača')}
   <div class="row"><label>Bodova za pobjedu <input type="number" min="1" data-set="target" value="${S.target}"></label><label><input type="checkbox" data-set="tokensOn" ${S.tokensOn ? 'checked' : ''}> Bonus žetoni</label></div></section>
-  <section><h2>Odaberi gotovu playlistu</h2><div class="row">${PRESETS.map((p, i) => btn('preset', `${p[0]}<small>${p[1]}</small>`, 'main grow', !!busy, i)).join('')}</div>
+  <section><h2>Odaberi gotovu playlistu</h2><div class="presets">${PRESETS.map((p, i) => btn('preset', `${p[0]}<small>${p[1]}</small>`, 'main grow', !!busy, i)).join('')}</div>
   <h3>Vlastita YouTube playlista</h3><input class="wide" data-set="playlist" value="${esc(S.playlist)}" placeholder="URL ili ID playliste" aria-label="URL ili ID playliste">
   <div class="row">${btn('custom', 'Učitaj moju playlistu', '', !!busy)}</div><p role="status" id="busy">${esc(busy)}</p></section>
   <section><h2>YouTube API ključ</h2><input class="wide" type="password" id="key" value="${esc(apiKey)}" placeholder="Zalijepi svoj ključ" aria-label="API ključ"><div class="row">${btn('clear', 'Obriši ključ')}</div>
@@ -58,10 +58,18 @@ const views = {
 
 function render() {
   const S = G.S;
-  $('nav').innerHTML = mode ? btn('home', '← Izbornik') : '';
+  $('nav').innerHTML = (mode ? btn('home', '← Izbornik') : '') + '<button class="round" data-act="help" aria-label="Kako igrati">?</button>';
+  if (mode !== 'daily') D.stop();
   if (mode !== 'party') {
-    $('app').innerHTML = mode === 'daily' ? D.view() : views.home();
-    $('below').innerHTML = ''; document.body.dataset.phase = mode || 'home'; audio.stop(); return;
+    const first = new Map([...document.querySelectorAll('.song')].map(e => [e.dataset.id, e.getBoundingClientRect().top]));
+    const v = mode === 'daily' ? D.view() : { main: views.home(), side: '' };
+    $('app').innerHTML = v.main; $('below').innerHTML = v.side;
+    document.body.dataset.phase = mode || 'home'; audio.stop();
+    document.querySelectorAll('.song').forEach(e => { // smooth reorder (FLIP)
+      const d = first.get(e.dataset.id) - e.getBoundingClientRect().top;
+      if (d) { e.style.transition = 'none'; e.style.transform = `translateY(${d}px)`; requestAnimationFrame(() => requestAnimationFrame(() => { e.style.transition = 'transform .3s'; e.style.transform = ''; })); }
+    });
+    return;
   }
   $('app').innerHTML = views[S.phase](S);
   $('below').innerHTML = S.phase === 'play' ? `<section>${scores(S)}</section>${btn('new', 'Prekini igru')}` : '';
@@ -161,6 +169,7 @@ const actions = {
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const { act, i } = b.dataset;
+  if (act === 'help') return $('help').showModal();
   if (act === 'home' || act.startsWith('mode-')) {
     mode = act === 'home' ? null : act.slice(5);
     mode ? localStorage.setItem(MODE, mode) : localStorage.removeItem(MODE); return render();
@@ -186,11 +195,29 @@ document.addEventListener('input', e => {
   G.save();
 });
 
-let dragFrom = null; // drag and drop for the daily puzzle (touch uses the arrow buttons)
-document.addEventListener('dragstart', e => { const c = e.target.closest?.('.song'); if (c) { dragFrom = +c.dataset.p; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); } });
-document.addEventListener('dragover', e => { if (dragFrom !== null && e.target.closest?.('.song')) e.preventDefault(); });
-document.addEventListener('drop', e => { const c = e.target.closest?.('.song'); if (c && dragFrom !== null) { e.preventDefault(); D.drop(dragFrom, +c.dataset.p); render(); } dragFrom = null; });
-document.addEventListener('dragend', () => dragFrom = null);
+// Daily puzzle drag (mouse and touch) from the grip handle only, so the page still scrolls elsewhere
+let drag = null;
+document.addEventListener('pointerdown', e => {
+  const g = e.target.closest?.('.grip'); if (!g) return;
+  const c = g.closest('.song'); drag = { from: +c.dataset.p, to: null, id: e.pointerId };
+  c.classList.add('drag'); g.setPointerCapture(e.pointerId); e.preventDefault();
+});
+document.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  document.querySelectorAll('.song.over').forEach(x => x.classList.remove('over'));
+  const t = document.elementFromPoint(e.clientX, e.clientY)?.closest('.song');
+  drag.to = t && t.querySelector('.grip') ? +t.dataset.p : null;
+  if (drag.to !== null && drag.to !== drag.from) t.classList.add('over');
+  if (e.clientY < 70) scrollBy(0, -14); else if (e.clientY > innerHeight - 70) scrollBy(0, 14);
+});
+const endDrag = e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const { from, to } = drag; drag = null;
+  if (e.type === 'pointerup' && to !== null) D.drop(from, to);
+  render();
+};
+document.addEventListener('pointerup', endDrag);
+document.addEventListener('pointercancel', endDrag);
 D.init(render);
 window.addEventListener('online', () => render());
 initPlayer({

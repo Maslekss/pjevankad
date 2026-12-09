@@ -18,3 +18,5 @@ Each date (`YYYY-MM-DD`, Europe/Zagreb time) holds 6 or 7 songs. Dates without a
 ]
 ```
 Add a comma between dates and keep the file valid JSON. The file is read with `fetch`, so test through a local server.
+
+`"_start"` in daily-songs.json is the date of "Izazov #1". Later dates are numbered by days since then. Days using the default list show no number.
