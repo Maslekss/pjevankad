@@ -17,6 +17,14 @@
     {"title": "Uptown Funk", "artist": "Mark Ronson", "year": 2014, "youtubeId": "OPf0YbXqDm0"},
     {"title": "Despacito", "artist": "Luis Fonsi", "year": 2017, "youtubeId": "kJQP7kiw5Fk"}
   ],
+  "2026-12-11": [
+    {"title": "Otvori mi draga", "artist": "Jole", "year": 2012, "youtubeId": "AfH5yrhfTZY"},
+    {"title": "Gospe moja", "artist": "Jelena Rozga", "year": 2015, "youtubeId": "nl0aTtN_Q6M"},
+    {"title": "Opet se smijem", "artist": "Parni Valjak", "year": 2017, "youtubeId": "I6cRI9t7pY8"},
+    {"title": "Ti si pjesma moje duše", "artist": "Mišo Kovač", "year": 2011, "youtubeId": "U3P6RxoX4_A"},
+    {"title": "Ako su to samo bile laži", "artist": "Plavi orkestar", "year": 2009, "youtubeId": "Lf_iqLKPyY0"},
+    {"title": "Napala me s leđa", "artist": "Begini", "year": 2016, "youtubeId": "weYu7iNBCO0"}
+  ],
   "default": [
     {"title": "Bohemian Rhapsody", "artist": "Queen", "year": 1975, "youtubeId": "fJ9rUzIMcZQ"},
     {"title": "Billie Jean", "artist": "Michael Jackson", "year": 1982, "youtubeId": "Zi_XLOBDo_Y"},
